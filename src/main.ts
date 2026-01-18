@@ -11,9 +11,11 @@ import { Camera } from "./core/Camera";
 import { Player } from "./player/Player";
 import { PlayerController } from "./player/PlayerController";
 import { InputManager } from "./input/InputManager";
+import { loadImage } from "./assets/loadImage";
 
 const canvas = document.getElementById("game") as HTMLCanvasElement;
 const ctx = canvas.getContext("2d")!;
+ctx.imageSmoothingEnabled = false;
 
 
 const areaIndex = new AreaIndex();
@@ -26,9 +28,12 @@ const chunkManager = new ChunkManager(
 
 const inputManager = new InputManager();
 
-const player = new Player();
+const sprite = await loadImage("assets/hero_spritesheet2.png");
+const player = new Player(sprite, TILE_SIZE);
 player.x = 110;
 player.y = 61;
+player.renderX = 110;
+player.renderY = 61;
 
 const playerController = new PlayerController(player);
 
@@ -36,7 +41,7 @@ const world = new World(areaManager, chunkManager);
 
 const camera = new Camera(320, 320, TILE_SIZE);
 
-const worldRenderer = new WorldRenderer(ctx, camera);
+const worldRenderer = new WorldRenderer(TILE_SIZE, ctx);
 
 const contextManager = new ContextManager();
 const overworld = new OverworldContext(

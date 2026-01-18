@@ -35,6 +35,11 @@ export class World {
         return 0;
     }
 
+    isWalkable(x: number, y: number): boolean {
+        const tileId = this.getTileAt(x, y);
+        return tileId === 0
+    }
+
     getNPCsNear(x: number, y: number): NPC[] {
         return [...this.areaManager.getAreas()]
             .flatMap(a => a.npcs ?? [])

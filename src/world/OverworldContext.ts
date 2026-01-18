@@ -23,11 +23,10 @@ export class OverworldContext implements WorldContext {
     update(delta: number) {
         this.input.update();
         this.playerController.update(delta, this.input, this.world);
-        //this.player.update(delta, this.world);
 
         this.world.update(this.player.x, this.player.y);
 
-        this.camera.follow(this.player);
+        this.camera.follow({ x: this.player.renderX, y: this.player.renderY});
         //this.camera.followSmooth(this.player, delta);
 
         const event = this.world.getEventAt(this.player.x, this.player.y);
@@ -39,7 +38,7 @@ export class OverworldContext implements WorldContext {
 
     render(ctx: CanvasRenderingContext2D) {
         //this.renderer.render(this.world, this.camera); // TODO
-        this.renderer.render(this.world); // TODO
+        this.renderer.render(this.world, this.camera); // TODO
         this.player.render(ctx, this.camera);
     }
 
